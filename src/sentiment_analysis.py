@@ -107,45 +107,83 @@ def evaluate_model(model: Pipeline, x_test: pd.Series, y_test: pd.Series) -> dic
         "precision_weighted": float(precision_score(y_test, predictions, average="weighted", zero_division=0)),
         "recall_weighted": float(recall_score(y_test, predictions, average="weighted", zero_division=0)),
         "f1_weighted": float(f1_score(y_test, predictions, average="weighted", zero_division=0)),
+        "f1_macro": float(f1_score(y_test, predictions, average="macro", zero_division=0)),
         "confusion_matrix": confusion_matrix(y_test, predictions).tolist(),
         "classification_report": classification_report(y_test, predictions, zero_division=0, output_dict=True),
     }
 
 
 def train_and_evaluate(
-    data: pd.DataFrame, output_dir: str | Path = "models", test_size: float = 0.2
+    data: pd.DataFrame,
+    output_dir: str | Path = "models",
+    test_size: float = 0.2,
+    validation_fraction: float = 0.2,
 ) -> tuple[pd.DataFrame, dict[str, Pipeline]]:
-    """Train all baselines using one stratified holdout and save the best pipeline."""
+    """Select on validation data, refit the winner, and evaluate once on a holdout test set."""
+    if not 0 < test_size < 1 or not 0 < validation_fraction < 1:
+        raise ValueError("test_size and validation_fraction must be between 0 and 1.")
+
     data = data[["text", "label"]].dropna().copy()
     data["text"] = data["text"].map(preprocess_text)
     data = data[data["text"].str.len() > 0]
     if data["label"].nunique() < 2:
         raise ValueError("At least two distinct sentiment classes are required.")
     counts = data["label"].value_counts()
-    if counts.min() < 2:
-        raise ValueError("Each sentiment class needs at least two rows for a stratified split.")
-    x_train, x_test, y_train, y_test = train_test_split(
+    if counts.min() < 5:
+        raise ValueError("Each sentiment class needs at least five rows for stratified train/validation/test splits.")
+
+    x_train_val, x_test, y_train_val, y_test = train_test_split(
         data["text"], data["label"], test_size=test_size,
         random_state=RANDOM_STATE, stratify=data["label"],
     )
+    x_train, x_validation, y_train, y_validation = train_test_split(
+        x_train_val, y_train_val, test_size=validation_fraction,
+        random_state=RANDOM_STATE, stratify=y_train_val,
+    )
+
     output = Path(output_dir)
     output.mkdir(parents=True, exist_ok=True)
     fitted: dict[str, Pipeline] = {}
     rows = []
+    validation_metrics: dict[str, dict[str, Any]] = {}
+
     for name, model in build_models().items():
         model.fit(x_train, y_train)
         fitted[name] = model
-        metrics = evaluate_model(model, x_test, y_test)
-        rows.append({"model": name, **{k: metrics[k] for k in ("accuracy", "precision_weighted", "recall_weighted", "f1_weighted")}})
-        safe_name = re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
-        joblib.dump(model, output / f"{safe_name}.joblib")
-        with (output / f"{safe_name}_metrics.json").open("w", encoding="utf-8") as handle:
-            json.dump(metrics, handle, indent=2)
-    results = pd.DataFrame(rows).sort_values("f1_weighted", ascending=False).reset_index(drop=True)
+        metrics = evaluate_model(model, x_validation, y_validation)
+        validation_metrics[name] = metrics
+        rows.append({
+            "model": name,
+            "validation_accuracy": metrics["accuracy"],
+            "validation_precision_weighted": metrics["precision_weighted"],
+            "validation_recall_weighted": metrics["recall_weighted"],
+            "validation_f1_weighted": metrics["f1_weighted"],
+            "validation_f1_macro": metrics["f1_macro"],
+        })
+
+    # Model selection uses validation scores only; the test set remains untouched.
+    results = pd.DataFrame(rows).sort_values(
+        ["validation_f1_weighted", "validation_f1_macro"],
+        ascending=False,
+    ).reset_index(drop=True)
     best_name = str(results.iloc[0]["model"])
-    joblib.dump(fitted[best_name], output / "best_sentiment_pipeline.joblib")
-    (output / "best_model.txt").write_text(best_name + "\n", encoding="utf-8")
+    best_model = fitted[best_name]
+
+    # Refit only the selected model on train + validation before the final test.
+    x_train_final = pd.concat([x_train, x_validation])
+    y_train_final = pd.concat([y_train, y_validation])
+    best_model.fit(x_train_final, y_train_final)
+    test_metrics = evaluate_model(best_model, x_test, y_test)
+
+    results["selected_for_final_test"] = results["model"].eq(best_name)
     results.to_csv(output / "model_comparison.csv", index=False)
+    with (output / "validation_metrics.json").open("w", encoding="utf-8") as handle:
+        json.dump(validation_metrics, handle, indent=2)
+    with (output / "final_test_metrics.json").open("w", encoding="utf-8") as handle:
+        json.dump({"selected_model": best_name, **test_metrics}, handle, indent=2)
+
+    joblib.dump(best_model, output / "best_sentiment_pipeline.joblib")
+    (output / "best_model.txt").write_text(best_name + "\\n", encoding="utf-8")
     return results, fitted
 
 
