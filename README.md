@@ -83,7 +83,7 @@ Place authorised dataset copies in a local `data/` directory. Do not publish dat
 
 The original uploaded Colab notebook contains a `metadata.colab.provenance` entry whose `file_id` points to an earlier public notebook:
 
-The supplied Colab metadata contains an external provenance pointer (recorded on 16 August 2023). It does not identify the owner of this portfolio repository and does not prove that the other account is a group member or contributor. The exact reference and its limitations are documented in [CONTRIBUTION_AND_PROVENANCE.md](CONTRIBUTION_AND_PROVENANCE.md), so the main project overview keeps the focus on this repository. Confirm the group's original source history, permissions and any required academic acknowledgement before presenting or redistributing the original material.
+The supplied Colab metadata contains an external provenance pointer (recorded on 16 August 2023). The old URL currently resolves to a public notebook repository owned by `sharmaroshan`, with a notebook commit credited to Roshan Sharma in March 2019. This is source lineage, not ownership of this portfolio repository. A separate saved executed copy also records a different Colab display name for most cell runs, so those outputs are not proof that Ajith personally executed the notebook. The detailed evidence and attribution limits are documented in [CONTRIBUTION_AND_PROVENANCE.md](CONTRIBUTION_AND_PROVENANCE.md). Confirm the group's source history, member roles, permissions and any required academic acknowledgement before presenting or redistributing the original material.
 
 **Portfolio repository owner:** [Ajithf](https://github.com/Ajithf)  
 **Portfolio contributor named for this group project:** Ajith Francis Santhiyagu.
