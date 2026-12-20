@@ -59,7 +59,7 @@ python -m pip install -r requirements.txt
 pytest -q
 ```
 
-The most recent completed GitHub Actions run passed the source-code unit tests and compilation. New commits trigger fresh runs; check the Actions tab for the current status. This does **not** mean full dataset training has been executed: the CSV files are not in the repository and must be supplied locally from an authorised source. Generated model files and reports go to `models/` and are not committed.
+The latest completed source-code check passed **7 unit tests** and Python compilation (GitHub Actions run 50678517664). Later notebook/documentation updates have triggered fresh checks; see the Actions tab for their latest status. This does **not** mean full dataset training has been executed: the CSV files are not in the repository and must be supplied locally from an authorised source. Generated model files and reports go to `models/` and are not committed.
 
 ## Known limitations in the original notebook
 
