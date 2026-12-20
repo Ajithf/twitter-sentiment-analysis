@@ -70,6 +70,10 @@ The latest completed source-code check passed **7 unit tests** and Python compil
 - The Sentiment140 section creates validation and test partitions but does not report their evaluation metrics in the saved notebook outputs.
 - The supplied datasets use different target meanings as well as different encodings. The Kaggle-style 31,962-row file is racist/sexist tweet detection (0 = other; 1 = racist/sexist). Sentiment140 is negative/positive polarity detection (0/4 in its source file, normalised to 0/1 by the loader). These are separate tasks and neither should be described as a neutral/negative/positive three-class dataset.
 
+## Licence and modification notice
+
+The supplied notebook contains code matching the linked public source notebook, which is published under **GNU GPL version 3**. This repository includes a copy of that licence in [LICENSE](LICENSE). The portfolio copy was modified on **20 December 2026** for local data paths, explicit group-project and source attribution, a reproducible supplementary TF-IDF pipeline, automated tests and documentation. These later portfolio-maintenance changes were prepared with AI assistance; they are not represented as original work from the earlier group submission. Retain the licence and source notices when sharing or modifying covered material.
+
 ## Data setup
 
 The source notebook expects these files, which are intentionally excluded from Git:
