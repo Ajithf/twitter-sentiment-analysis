@@ -25,6 +25,11 @@ This repository presents a group-project notebook as part of **Ajith Francis San
 twitter-sentiment-analysis/
 ├── notebooks/
 │   └── Twitter_Sentiment_Analysis_Ajith_Francis_Santhiyagu.ipynb
+├── src/
+│   └── sentiment_analysis.py
+├── tests/
+│   └── test_sentiment_analysis.py
+├── .github/workflows/quality-checks.yml
 ├── .gitignore
 ├── README.md
 └── requirements.txt
@@ -81,6 +86,24 @@ jupyter lab
 ```
 
 Open `notebooks/Twitter_Sentiment_Analysis_Ajith_Francis_Santhiyagu.ipynb` and run cells in order. The notebook contains multiple experimental sections and dataset assumptions; it has not been independently revalidated end-to-end as part of this upload.
+
+## Reproducible training pipeline (recommended)
+
+A clean baseline pipeline is provided in `src/sentiment_analysis.py`. It uses a single scikit-learn `Pipeline` per model so the TF-IDF vocabulary is fitted only on training data and reused consistently for validation and inference. It compares Logistic Regression, Linear SVM and Multinomial Naive Bayes with a stratified holdout split, exports weighted metrics and confusion matrices, and saves the best complete pipeline (preprocessing + vectorizer + classifier).
+
+For the Kaggle-style dataset with `tweet` and `label` columns:
+
+```bash
+python -m src.sentiment_analysis --data data/train_tweet.csv --format tweet
+```
+
+For the original six-column Sentiment140 CSV (labels 0 and 4):
+
+```bash
+python -m src.sentiment_analysis --data data/training.1600000.processed.noemoticon.csv --format sentiment140
+```
+
+Generated models and reports are written to `models/` and are intentionally not committed. Run the automated checks with `pytest -q`. The GitHub Actions workflow runs these checks on pushes and pull requests.
 
 ## Technical notes and limitations
 
