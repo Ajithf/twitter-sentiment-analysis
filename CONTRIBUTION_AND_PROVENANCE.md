@@ -22,7 +22,7 @@ This is an external source/provenance reference embedded in the supplied noteboo
 
 ## 2. Evidence in the supplied notebook files
 
-The public notebook referenced above is a separate source repository. A comparison of its code with the current portfolio notebook found code-cell overlap; this is consistent with the embedded provenance pointer and means the public source should be acknowledged as part of the notebook's lineage. It does not establish that every part of the group submission came from that one source, nor does it identify which group member adapted each section.
+The public notebook referenced above is a separate source repository. An exact-text comparison of the supplied 56-code-cell notebook against the linked public notebook found **20 code-cell source texts that match exactly**, including **13 at the same cell position**. This confirms substantial code overlap consistent with the embedded provenance pointer; it should be treated as adapted/source-derived group work, not described as an entirely original notebook written from scratch by Ajith. The comparison does not establish that every part of the group submission came from that one source, the direction of each adaptation, or which group member adapted each section. Acknowledge the source where required and check university rules before using this notebook as evidence of individual originality.
 
 Two notebook files were available in the supplied materials:
 
