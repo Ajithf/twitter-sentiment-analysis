@@ -1,0 +1,12 @@
+numpy
+pandas
+matplotlib
+seaborn
+nltk
+scikit-learn
+gensim
+wordcloud
+xgboost
+joblib
+tqdm
+jupyterlab
