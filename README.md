@@ -1,28 +1,30 @@
 # Twitter Sentiment Analysis
 
-A Python and Natural Language Processing (NLP) project exploring sentiment classification of Twitter posts. The notebook covers text exploration, preprocessing, feature extraction, word embeddings, and machine-learning models.
+**Group project — portfolio contributor: Ajith Francis Santhiyagu**
+
+A Python and Natural Language Processing (NLP) project exploring sentiment classification of Twitter posts. The supplied notebook covers text exploration, preprocessing, feature extraction, word embeddings, several machine-learning classifiers, and an example sentiment-prediction workflow.
 
 ## Project overview
 
-This repository contains a Jupyter Notebook that demonstrates a workflow for analysing tweet text and predicting sentiment.
+This repository presents a group-project notebook as part of **Ajith Francis Santhiyagu's** technical portfolio. The repository identifies his portfolio contribution without claiming that he was the sole author of the group work.
 
-### Included workflow
+### Work covered in the notebook
 
-- Exploratory data analysis and sentiment-label distribution
-- Tweet length analysis and word-frequency visualisation
-- Word clouds and hashtag frequency exploration
-- Text tokenisation, stop-word removal, and stemming
-- Bag-of-Words feature extraction with `CountVectorizer`
-- Word2Vec exploration with Gensim
-- Model experiments including Random Forest, Logistic Regression, Decision Tree, Support Vector Machine, XGBoost, and Multinomial Naive Bayes
-- A basic interactive prediction example using a trained Naive Bayes model
+- Exploratory analysis of tweet labels and text length
+- Word-frequency and word-cloud visualisations
+- Hashtag extraction and frequency analysis
+- Tokenisation, stop-word removal and stemming
+- Bag-of-Words feature extraction using `CountVectorizer`
+- Word2Vec exploration using Gensim
+- Experiments with Random Forest, Logistic Regression, Decision Tree, Support Vector Machine, XGBoost and Multinomial Naive Bayes
+- A basic user-input sentiment prediction example
 
 ## Repository structure
 
 ```text
 twitter-sentiment-analysis/
 ├── notebooks/
-│   └── Twitter_Sentiment_Analysis.ipynb
+│   └── Twitter_Sentiment_Analysis_Ajith_Francis_Santhiyagu.ipynb
 ├── .gitignore
 ├── README.md
 └── requirements.txt
@@ -37,7 +39,7 @@ git clone https://github.com/Ajithf/twitter-sentiment-analysis.git
 cd twitter-sentiment-analysis
 ```
 
-### 2. Create and activate a virtual environment
+### 2. Create a virtual environment
 
 **Windows (PowerShell):**
 
@@ -62,69 +64,42 @@ pip install -r requirements.txt
 
 ### 4. Prepare the datasets
 
-The notebook expects tweet datasets that are not included in this repository. Obtain the datasets from an authorised source and update the file paths in the notebook to point to your local copies.
-
-The original notebook references these dataset files:
+The notebook expects datasets that are not included in this repository. Obtain them from an authorised source and place these files in a local `data/` directory:
 
 - `train_tweet.csv`
 - `test_tweets.csv`
 - `training.1600000.processed.noemoticon.csv`
 
-Do not commit private, licensed, or personally identifiable datasets unless you have permission to redistribute them.
+Do not commit datasets unless you have permission to redistribute them. Trained model files are also excluded.
 
 ### 5. Run the notebook
 
-Start Jupyter:
+Start Jupyter Lab:
 
 ```bash
 jupyter lab
 ```
 
-Open `notebooks/Twitter_Sentiment_Analysis.ipynb` and run the cells in order. Some sections were designed for Google Colab and Google Drive; update those paths or mount your Drive before running those sections.
+Open `notebooks/Twitter_Sentiment_Analysis_Ajith_Francis_Santhiyagu.ipynb` and run cells in order. The notebook contains multiple experimental sections and dataset assumptions; it has not been independently revalidated end-to-end as part of this upload.
 
-## Important implementation notes
+## Technical notes and limitations
 
-This repository preserves the supplied notebook's analysis and experiments while removing saved cell outputs, execution counts, and environment-specific notebook metadata to keep the committed notebook clean.
+- The notebook contains separate experiments using different datasets and label conventions. Check each dataset's labels before interpreting predictions.
+- In one earlier section, a separate vectorizer is fitted to the test data rather than reusing the training vectorizer. This can make train/test feature spaces incompatible.
+- The notebook scales text-derived features in one experiment. Review whether the selected scaler is appropriate for sparse text features.
+- The final Naive Bayes example assumes the model and vectorizer have been trained and saved before loading them.
+- Re-run the workflow in a clean environment and record fresh validation metrics before making performance claims.
 
-The notebook contains multiple experimental sections and dataset assumptions. Before treating its reported metrics as final model performance, review and validate the following:
+## Group-project attribution
 
-- Ensure training and test feature matrices use the **same fitted vectorizer**. Fitting a separate vectorizer on test data can produce incompatible features.
-- The notebook applies scaling to sparse text-derived features in one section; verify that the chosen scaler and model are appropriate for sparse text data.
-- Confirm the sentiment-label mapping for each dataset. The datasets used in the notebook may use different label conventions.
-- Check that train/validation/test splitting and preprocessing are performed without data leakage.
-- Re-run experiments in a clean environment and record reproducible metrics before making performance claims.
+**Portfolio contributor:** Ajith Francis Santhiyagu  
+**GitHub:** [@Ajithf](https://github.com/Ajithf)
 
-The repository does not include trained model artefacts or datasets. The final prediction section requires a model and vectorizer to be trained and saved first.
+The uploaded notebook's embedded Colab provenance contains a link to an earlier public notebook:
+[roshank1605A04/Twitter-Sentiment-Analysis](https://github.com/roshank1605A04/Twitter-Sentiment-Analysis/blob/master/Twitter_Sentiment.ipynb).
 
-## Main technologies
-
-- Python
-- Jupyter Notebook
-- Pandas and NumPy
-- Matplotlib and Seaborn
-- NLTK
-- scikit-learn
-- Gensim
-- WordCloud
-- XGBoost
-- Joblib
-
-## Future improvements
-
-- Consolidate preprocessing into reusable, tested functions
-- Use a single fitted text vectorizer for training, validation, and inference
-- Add stratified evaluation and per-class precision, recall, and F1-score
-- Compare TF-IDF, n-grams, and embedding-based representations
-- Add reproducible configuration and random seeds
-- Package inference into a small command-line or web application
-- Add automated tests and a documented dataset acquisition process
-
-## Author
-
-**Ajith Francis**
-
-GitHub: [@Ajithf](https://github.com/Ajithf)
+This source reference is disclosed for attribution transparency. The supplied materials did not identify the complete group-member list or establish ownership/licensing terms. Add all confirmed contributors and any required source acknowledgements before presenting the repository as the group's complete work or redistributing material.
 
 ---
 
-*This project is intended for educational and portfolio demonstration purposes. Validate datasets, preprocessing, and evaluation methodology before using predictions in a production setting.*
+*Educational group project for portfolio demonstration. It is not a production sentiment-analysis service.*
