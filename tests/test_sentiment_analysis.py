@@ -66,6 +66,7 @@ def test_train_and_evaluate_saves_selected_model_without_test_set_selection(tmp_
     assert len(comparison) == 3
     assert comparison["selected_for_final_test"].sum() == 1
     assert (tmp_path / "best_sentiment_pipeline.joblib").exists()
+    assert (tmp_path / "best_model.txt").read_text(encoding="utf-8").endswith("\n")
     assert (tmp_path / "final_test_metrics.json").exists()
     predictions = predict_texts(
         tmp_path / "best_sentiment_pipeline.joblib",
