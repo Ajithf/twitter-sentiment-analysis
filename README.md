@@ -83,9 +83,7 @@ Place authorised dataset copies in a local `data/` directory. Do not publish dat
 
 The original uploaded Colab notebook contains a `metadata.colab.provenance` entry whose `file_id` points to an earlier public notebook:
 
-[External notebook provenance reference](https://github.com/roshank1605A04/Twitter-Sentiment-Analysis/blob/master/Twitter_Sentiment.ipynb) (metadata timestamp: 16 August 2023, 18:33 UTC).
-
-This is an **external provenance reference embedded in the supplied notebook metadata**. It is not the owner URL of this repository and does not, by itself, establish the other account as a current group member or contributor. It is retained here so the notebook's history is transparent. Confirm the group's original source history, permissions and any required academic acknowledgement before presenting or redistributing the original material.
+The supplied Colab metadata contains an external provenance pointer (recorded on 16 August 2023). It does not identify the owner of this portfolio repository and does not prove that the other account is a group member or contributor. The exact reference and its limitations are documented in [CONTRIBUTION_AND_PROVENANCE.md](CONTRIBUTION_AND_PROVENANCE.md), so the main project overview keeps the focus on this repository. Confirm the group's original source history, permissions and any required academic acknowledgement before presenting or redistributing the original material.
 
 **Portfolio repository owner:** [Ajithf](https://github.com/Ajithf)  
 **Portfolio contributor named for this group project:** Ajith Francis Santhiyagu.
