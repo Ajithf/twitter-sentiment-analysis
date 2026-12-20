@@ -69,9 +69,10 @@ The portfolio pipeline compares Logistic Regression, Linear SVM and Multinomial 
 
 ## 5. Current verification status
 
-- Most recent completed source-code check before the latest documentation updates: **passed**.
-- Unit tests: **6 passed** on a small synthetic sample dataset.
+- GitHub Actions run `50678517664` completed successfully on the source-code revision containing dataset-specific prediction labels.
+- Unit tests: **7 passed** on small synthetic sample data.
 - Python source compilation: **passed**.
+- A subsequent notebook-only cleanup triggered another workflow run; the code and test revision above is the latest completed run with the seven-test suite.
 - Full Kaggle-style dataset training: **not yet independently rerun**.
 - Full Sentiment140 training: **not yet independently rerun**.
 - Performance metrics for the new TF-IDF pipeline: **not available until the real authorised CSV is supplied and the pipeline is run**.
