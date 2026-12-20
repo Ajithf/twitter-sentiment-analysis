@@ -16,7 +16,7 @@ This repository presents the supplied group-project notebook and a separately ma
 
 ## Historical results recorded in the supplied notebook
 
-A second executed copy of the supplied notebook found in the uploaded materials has the same 56 original code-cell sources. In that copy, 51 of 56 code cells have an execution count and 39 contain saved outputs. Those outputs include a 25% validation split of the Kaggle-style training data: 31,962 rows in the source training file, with 7,991 rows in the validation partition. These figures are **historical notebook outputs**, not results from the newer TF-IDF pipeline and not a fresh rerun of the current GitHub notebook.
+A second executed copy of the supplied notebook found in the uploaded materials has the same 56 original code-cell sources. In that copy, 51 of 56 code cells have an execution count and 39 contain saved outputs. Those outputs include a 25% validation split of the Kaggle-style racist/sexist tweet detection data: 31,962 rows in the source training file, with 7,991 rows in the validation partition (label 0 = other; label 1 = racist/sexist). These figures are **historical notebook outputs**, not results from the newer TF-IDF pipeline and not a fresh rerun of the current GitHub notebook.
 
 | Original experiment | Validation accuracy | F1-score |
 |---|---:|---:|
