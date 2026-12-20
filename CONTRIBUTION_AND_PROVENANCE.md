@@ -16,11 +16,13 @@ Its value points to:
 
 `https://github.com/roshank1605A04/Twitter-Sentiment-Analysis/blob/master/Twitter_Sentiment.ipynb`
 
-The recorded provenance timestamp is **16 August 2023, 18:33:21 UTC**.
+The recorded provenance timestamp is **16 August 2023, 18:33:21 UTC**. The old URL currently redirects to the public repository [sharmaroshan/Twitter-Sentiment-Analysis](https://github.com/sharmaroshan/Twitter-Sentiment-Analysis), whose current owner is the GitHub account `sharmaroshan`. Its notebook history contains a commit dated **31 March 2019** credited to **Roshan Sharma**. The public README describes a related NLP exercise classifying racist/sexist tweets versus other tweets.
 
-This is an external notebook provenance pointer stored in the Colab metadata. It is not the owner field of this repository, does not change the owner of `Ajithf/twitter-sentiment-analysis`, and does not establish that the external account is a current group member. It should not be hidden or described as proof of either person's authorship. The full source history and required academic attribution should be checked against the original group coursework records.
+This is an external source/provenance reference embedded in the supplied notebook, not the owner field of this repository. Your portfolio repository is `Ajithf/twitter-sentiment-analysis`, owned by `Ajithf`; the external account does not own or control your repository. The external source is part of the notebook's visible provenance and should be acknowledged where required. The full source history, permissions and required academic citation should be checked against the original group coursework records. Do not remove or conceal the source reference merely to make the project appear wholly original.
 
 ## 2. Evidence in the supplied notebook files
+
+The public notebook referenced above is a separate source repository. A comparison of its code with the current portfolio notebook found code-cell overlap; this is consistent with the embedded provenance pointer and means the public source should be acknowledged as part of the notebook's lineage. It does not establish that every part of the group submission came from that one source, nor does it identify which group member adapted each section.
 
 Two notebook files were available in the supplied materials:
 
@@ -39,6 +41,8 @@ The second copy includes historical validation outputs for the Kaggle-style data
 | XGBoost | 95.56% | 0.5749 |
 
 These figures are copied from saved notebook outputs. They are not results from a fresh run in this repository and are not production benchmarks.
+
+**Execution-account caution:** the saved executed copy's Colab `metadata.executionInfo.user.displayName` records **“Kaleesh Kaleesh”** for 54 of its 56 code cells. This is a Colab display-name field, not an authenticated attribution record or proof of who authored the work. It does not establish whether this person was a group member, nor does it prove that Ajith personally executed those cells. The Ajith-named uploaded copy has zero saved code execution counts or outputs. Confirm the role and attribution with the original team/coursework records before using the saved execution metadata as personal evidence. No Colab account ID is reproduced here.
 
 ## 3. Technical issues identified in the supplied notebook
 
@@ -65,7 +69,7 @@ The portfolio pipeline compares Logistic Regression, Linear SVM and Multinomial 
 
 ## 5. Current verification status
 
-- Latest GitHub Actions workflow on the current main branch: **passed**.
+- Most recent completed source-code check before the latest documentation updates: **passed**.
 - Unit tests: **6 passed** on a small synthetic sample dataset.
 - Python source compilation: **passed**.
 - Full Kaggle-style dataset training: **not yet independently rerun**.
@@ -86,3 +90,8 @@ Before presenting the original group project as an individual achievement, confi
 - any source-code or notebook attribution required by the course.
 
 Do not invent contributor names, claim sole authorship of group work, or quote performance numbers without identifying the dataset, split and source of the result.
+
+
+## 7. Evidence that would support Ajith's individual contribution
+
+The current public repository proves that the repository is under the `Ajithf` account and contains the files documented above. The group notebook's author metadata and filename also name Ajith as a portfolio contributor. Neither fact proves that Ajith personally wrote every original cell. For a defensible individual account, keep the original coursework brief, team member list, version history, personal notes, presentation/demo materials and a clear mapping of personally completed tasks to notebook sections. The later portfolio engineering work is explicitly marked as AI-assisted and should be described as such.
