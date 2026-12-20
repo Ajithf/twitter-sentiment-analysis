@@ -35,7 +35,7 @@ It compares:
 - Linear SVM
 - Multinomial Naive Bayes
 
-It uses a stratified holdout split, saves the complete fitted pipeline, and exports model metrics and confusion matrices. The best pipeline is selected using weighted F1; macro-F1 should also be reviewed when classes are imbalanced.
+It uses stratified training, validation and final test partitions. Model selection is performed on validation weighted F1 (with macro-F1 also reported), never on final test scores.
 
 ### Supported dataset formats
 
@@ -58,7 +58,7 @@ python -m pip install -r requirements.txt
 pytest -q
 ```
 
-The GitHub Actions checks currently pass for the source-code unit tests and compilation. This does **not** mean the full dataset training has been executed: the CSV files are not in the repository and must be supplied locally from an authorised source. Generated model files and reports go to `models/` and are not committed.
+The most recent completed GitHub Actions run passed the source-code unit tests and compilation. New commits trigger fresh runs; check the Actions tab for the current status. This does **not** mean full dataset training has been executed: the CSV files are not in the repository and must be supplied locally from an authorised source. Generated model files and reports go to `models/` and are not committed.
 
 ## Known limitations in the original notebook
 
