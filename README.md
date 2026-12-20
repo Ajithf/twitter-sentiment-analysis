@@ -74,6 +74,10 @@ The latest completed source-code check passed **7 unit tests** and Python compil
 
 The supplied notebook contains code matching the linked public source notebook, which is published under **GNU GPL version 3**. This repository includes a copy of that licence in [LICENSE](LICENSE). The portfolio copy was modified on **20 December 2026** for local data paths, explicit group-project and source attribution, a reproducible supplementary TF-IDF pipeline, automated tests and documentation. These later portfolio-maintenance changes were prepared with AI assistance; they are not represented as original work from the earlier group submission. Retain the licence and source notices when sharing or modifying covered material.
 
+## Real-data reproduction
+
+Follow [REAL_DATA_REPRODUCTION.md](REAL_DATA_REPRODUCTION.md) for the exact CSV files, training commands, output files and evidence to preserve.
+
 ## Data setup
 
 The source notebook expects these files, which are intentionally excluded from Git:
