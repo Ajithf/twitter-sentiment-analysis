@@ -181,7 +181,7 @@ def train_and_evaluate(
         json.dump({"selected_model": best_name, **test_metrics}, handle, indent=2)
 
     joblib.dump(best_model, output / "best_sentiment_pipeline.joblib")
-    (output / "best_model.txt").write_text(best_name + "\\n", encoding="utf-8")
+    (output / "best_model.txt").write_text(best_name + "\n", encoding="utf-8")
     return results, fitted
 
 
