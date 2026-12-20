@@ -86,10 +86,12 @@ Place authorised dataset copies in a local `data/` directory. Do not publish dat
 
 ## Attribution and provenance
 
-The original uploaded Colab notebook contains a `metadata.colab.provenance` entry whose `file_id` points to an earlier public notebook:
+The supplied original Colab notebook contains an external provenance pointer recorded on 16 August 2023. The old `roshank1605A04` URL now redirects to the public repository [sharmaroshan/Twitter-Sentiment-Analysis](https://github.com/sharmaroshan/Twitter-Sentiment-Analysis), and the notebook source is available [here](https://github.com/sharmaroshan/Twitter-Sentiment-Analysis/blob/master/Twitter_Sentiment.ipynb). The source notebook history includes a 31 March 2019 commit credited to Roshan Sharma.
 
-The supplied Colab metadata contains an external provenance pointer (recorded on 16 August 2023). The old URL currently resolves to a public notebook repository owned by `sharmaroshan`, with a notebook commit credited to Roshan Sharma in March 2019. This is source lineage, not ownership of this portfolio repository. A separate saved executed copy also records a different Colab display name for most cell runs, so those outputs are not proof that Ajith personally executed the notebook. The detailed evidence and attribution limits are documented in [CONTRIBUTION_AND_PROVENANCE.md](CONTRIBUTION_AND_PROVENANCE.md). Confirm the group's source history, member roles, permissions and any required academic acknowledgement before presenting or redistributing the original material. The referenced public repository includes a GNU GPL version 3 licence; a copy is included in this repository's `LICENSE` file. Retain the source acknowledgement and comply with the licence when distributing modified material.
+This is source lineage, not ownership of this portfolio repository. A separate saved executed copy also records a Colab display name for most cell runs; those metadata are not proof that Ajith personally executed the notebook or that the named account is a group member. The detailed source comparison, execution evidence and attribution limits are documented in [CONTRIBUTION_AND_PROVENANCE.md](CONTRIBUTION_AND_PROVENANCE.md).
 
+The referenced source repository publishes the notebook under GNU GPL version 3. A copy is included in this repository's [LICENSE](LICENSE) file. Keep the source acknowledgement and licence notices when redistributing adapted material, and confirm the original group's role allocation and any academic citation requirements before submission.
+ 
 **Portfolio repository owner:** [Ajithf](https://github.com/Ajithf)  
 **Portfolio contributor named for this group project:** Ajith Francis Santhiyagu.
 
