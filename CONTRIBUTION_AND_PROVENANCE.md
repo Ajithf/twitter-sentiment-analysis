@@ -31,7 +31,7 @@ Two notebook files were available in the supplied materials:
 
 The two files contain the same **56 original code-cell source texts**. The first file has no saved code execution counts or outputs. The second, executed copy has execution counts for **51 of 56** code cells and saved outputs in 39 cells. Some later model and interactive prediction cells are not recorded as executed. One saved Logistic Regression run contains a convergence warning.
 
-The second copy includes historical validation outputs for the Kaggle-style dataset (31,962 training rows; 7,991 validation rows):
+The second copy includes historical validation outputs for the 31,962-row Kaggle-style racist/sexist tweet detection task (0 = other; 1 = racist/sexist; 7,991 rows in the validation partition):
 
 | Original experiment | Validation accuracy | F1-score |
 |---|---:|---:|
@@ -51,7 +51,7 @@ These figures are copied from saved notebook outputs. They are not results from 
 3. Text preprocessing loops use hard-coded row counts (31,962 and 17,197) instead of deriving the number of rows from the loaded data.
 4. Bag-of-Words data is converted to dense arrays before `StandardScaler`; this is memory-heavy for larger text datasets.
 5. The Sentiment140 section creates validation and test partitions but does not report their performance in the saved outputs.
-6. The datasets use different label encodings. The Kaggle-style file uses 0/1; Sentiment140 uses 0/4. They should be handled as separate experiments.
+6. The Kaggle-style dataset is a racist/sexist tweet detection task (0 = other; 1 = racist/sexist), whereas Sentiment140 is negative/positive polarity (0/4 in the original file). They are separate tasks and should not be described as one three-class sentiment dataset.
 
 ## 4. Portfolio engineering additions made on 20 December 2026
 
@@ -63,7 +63,7 @@ The following files and workflow were added or revised as a separate, AI-assiste
 - Updated notebook, README, dependencies and `.gitignore`.
 - Updated GitHub profile README to link to the published project.
 
-The portfolio pipeline compares Logistic Regression, Linear SVM and Multinomial Naive Bayes. Model choice is made on a validation partition; the chosen model is refitted on training plus validation data; the final test partition is kept separate for final evaluation. The pipeline saves validation comparisons, final test metrics and a complete fitted inference pipeline.
+The portfolio pipeline compares Logistic Regression, Linear SVM and Multinomial Naive Bayes. It supports two different tasks: the Kaggle-style file is racist/sexist tweet detection (0 = other; 1 = racist/sexist), while Sentiment140 is negative/positive polarity (0/4 in the source file, normalised to 0/1 by the loader). Its prediction helper requires explicit class-name mappings so the two label meanings are not confused. Model choice is made on a validation partition; the chosen model is refitted on training plus validation data; the final test partition is kept separate for final evaluation. The pipeline saves validation comparisons, final test metrics and a complete fitted inference pipeline.
 
 **AI-assisted development disclosure:** these additions were prepared with AI assistance through the connected GitHub account. The GitHub commits appear under the connected account identity. That commit identity records where the changes were committed; it is not independent evidence that every line was personally authored by the account owner. Review, understand, adapt and be ready to explain these additions before using them as evidence of individual coding ability. Follow any university rules on AI assistance and disclosure.
 
