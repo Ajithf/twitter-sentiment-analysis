@@ -30,3 +30,14 @@ datasets/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Local datasets and generated artefacts
+/data/
+*.csv
+!sample_*.csv
+/models/
+
+# Test and Python caches
+.pytest_cache/
+.coverage
+htmlcov/
