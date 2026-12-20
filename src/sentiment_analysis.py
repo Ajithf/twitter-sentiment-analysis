@@ -26,8 +26,6 @@ from sklearn.pipeline import Pipeline
 from sklearn.svm import LinearSVC
 
 RANDOM_STATE = 42
-LABEL_MAP = {0: "Negative", 1: "Positive", 2: "Neutral", 4: "Positive"}
-
 
 def preprocess_text(value: Any) -> str:
     """Normalise tweet text while retaining useful hashtag and word content."""
@@ -187,14 +185,29 @@ def train_and_evaluate(
     return results, fitted
 
 
-def predict_texts(model_path: str | Path, texts: list[str]) -> pd.DataFrame:
-    """Load a saved sklearn pipeline and return labels and readable sentiment."""
+def predict_texts(
+    model_path: str | Path,
+    texts: list[str],
+    label_names: dict[Any, str] | None = None,
+) -> pd.DataFrame:
+    """Load a saved pipeline and return model labels with caller-defined class names.
+
+    Class meanings depend on the dataset:
+    - Kaggle-style racist/sexist tweet dataset: 0=other, 1=racist/sexist.
+    - Sentiment140 after loading: 0=negative, 1=positive.
+    Pass the appropriate label_names mapping so predictions are not mislabelled.
+    """
     model = joblib.load(model_path)
     labels = model.predict(texts)
+    readable = [
+        label_names.get(label.item() if hasattr(label, "item") else label, str(label))
+        if label_names is not None else str(label)
+        for label in labels
+    ]
     return pd.DataFrame({
         "text": texts,
         "predicted_label": labels,
-        "predicted_sentiment": [LABEL_MAP.get(int(label), str(label)) for label in labels],
+        "predicted_class": readable,
     })
 
 
