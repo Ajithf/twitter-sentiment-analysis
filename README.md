@@ -2,7 +2,7 @@
 
 **Group project — individual portfolio contributor: Ajith Francis Santhiyagu.**
 
-This repository presents the supplied group-project notebook and a separately maintained, reproducible baseline pipeline. It does **not** claim that Ajith was the sole author of the original group work. The full group-member list should be added only after it is confirmed from the coursework records.
+This repository presents the supplied group-project notebook and a separately maintained, reproducible baseline pipeline. The original coursework notebook contains two separate tasks: (1) the Kaggle-style `train_tweet.csv` data is racist/sexist tweet detection, where label 0 means other/non-target and label 1 means racist/sexist; (2) the separate Sentiment140 CSV is polarity classification, where 0 means negative and 4 means positive. These are not one three-class sentiment task. This repository does **not** claim that Ajith was the sole author of the original group work. The full group-member list should be added only after it is confirmed from the coursework records.
 
 ## What the original notebook explored
 
@@ -10,8 +10,9 @@ This repository presents the supplied group-project notebook and a separately ma
 - Word clouds and hashtag-frequency visualisations
 - Tokenisation, stop-word removal and stemming
 - Bag-of-Words features and Word2Vec exploration
-- Experiments with Random Forest, Logistic Regression, Decision Tree, SVM, XGBoost and Multinomial Naive Bayes
-- A basic example of predicting sentiment for a user-entered tweet
+- Experiments with Random Forest, Logistic Regression, Decision Tree, SVM and XGBoost on the Kaggle-style racist/sexist detection task
+- A separate Sentiment140 experiment for negative/positive polarity
+- A basic example of predicting a class for a user-entered tweet
 
 ## Historical results recorded in the supplied notebook
 
@@ -28,7 +29,7 @@ These values are recorded in the separate saved execution copy. Some later model
 
 ## Reproducible training pipeline
 
-The maintained code in `src/sentiment_analysis.py` provides a clean baseline using scikit-learn Pipelines. Each model fits its own TF-IDF vocabulary on training data and reuses that same fitted transformation for validation and inference. This avoids the original notebook's separate train/test vectorizer problem.
+The maintained code in `src/sentiment_analysis.py` provides a clean baseline using scikit-learn Pipelines. Each model fits its own TF-IDF vocabulary on training data and reuses that same fitted transformation for validation and inference. This avoids the original notebook's separate train/test vectorizer problem. Prediction display labels are now supplied explicitly for the selected dataset, rather than automatically interpreting every binary label as negative/positive sentiment.
 
 It compares:
 - Logistic Regression
@@ -39,7 +40,7 @@ It uses stratified training, validation and final test partitions. Model selecti
 
 ### Supported dataset formats
 
-**Kaggle-style CSV** with `tweet` and `label` columns:
+**Kaggle-style CSV** with `tweet` and `label` columns (0 = other/non-racist/non-sexist; 1 = racist/sexist):
 
 ```bash
 python -m src.sentiment_analysis --data data/train_tweet.csv --format tweet
@@ -67,7 +68,7 @@ The most recent completed GitHub Actions run passed the source-code unit tests a
 - The original preprocessing loops use hard-coded row counts rather than the actual dataset lengths.
 - A StandardScaler is applied to dense Bag-of-Words arrays; a sparse-friendly text pipeline is more suitable.
 - The Sentiment140 section creates validation and test partitions but does not report their evaluation metrics in the saved notebook outputs.
-- The supplied datasets use different label schemes. The Kaggle-style file uses binary labels (0/1); Sentiment140 uses 0/4 for negative/positive. These should not be mixed or described as three-class data without a dataset that actually includes neutral examples.
+- The supplied datasets use different target meanings as well as different encodings. The Kaggle-style 31,962-row file is racist/sexist tweet detection (0 = other; 1 = racist/sexist). Sentiment140 is negative/positive polarity detection (0/4 in its source file, normalised to 0/1 by the loader). These are separate tasks and neither should be described as a neutral/negative/positive three-class dataset.
 
 ## Data setup
 
