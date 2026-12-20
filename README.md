@@ -1,128 +1,95 @@
 # Twitter Sentiment Analysis
 
-**Group project — portfolio contributor: Ajith Francis Santhiyagu**
+**Group project — individual portfolio contributor: Ajith Francis Santhiyagu.**
 
-A Python and Natural Language Processing (NLP) project exploring sentiment classification of Twitter posts. The supplied notebook covers text exploration, preprocessing, feature extraction, word embeddings, several machine-learning classifiers, and an example sentiment-prediction workflow.
+This repository presents the supplied group-project notebook and a separately maintained, reproducible baseline pipeline. It does **not** claim that Ajith was the sole author of the original group work. The full group-member list should be added only after it is confirmed from the coursework records.
 
-## Project overview
+## What the original notebook explored
 
-This repository presents a group-project notebook as part of **Ajith Francis Santhiyagu's** technical portfolio. The repository identifies his portfolio contribution without claiming that he was the sole author of the group work.
-
-### Work covered in the notebook
-
-- Exploratory analysis of tweet labels and text length
-- Word-frequency and word-cloud visualisations
-- Hashtag extraction and frequency analysis
+- Exploratory analysis of tweet labels, text length and word frequencies
+- Word clouds and hashtag-frequency visualisations
 - Tokenisation, stop-word removal and stemming
-- Bag-of-Words feature extraction using `CountVectorizer`
-- Word2Vec exploration using Gensim
-- Experiments with Random Forest, Logistic Regression, Decision Tree, Support Vector Machine, XGBoost and Multinomial Naive Bayes
-- A basic user-input sentiment prediction example
+- Bag-of-Words features and Word2Vec exploration
+- Experiments with Random Forest, Logistic Regression, Decision Tree, SVM, XGBoost and Multinomial Naive Bayes
+- A basic example of predicting sentiment for a user-entered tweet
 
-## Repository structure
+## Historical results recorded in the supplied notebook
 
-```text
-twitter-sentiment-analysis/
-├── notebooks/
-│   └── Twitter_Sentiment_Analysis_Ajith_Francis_Santhiyagu.ipynb
-├── src/
-│   └── sentiment_analysis.py
-├── tests/
-│   └── test_sentiment_analysis.py
-├── .github/workflows/quality-checks.yml
-├── .gitignore
-├── README.md
-└── requirements.txt
-```
+The original notebook's saved outputs include a 25% validation split of the Kaggle-style training data: 31,962 rows in the source training file, with 7,991 rows in the validation partition. These figures are **historical notebook outputs**, not results from the newer TF-IDF pipeline and not a fresh rerun.
 
-## Getting started
+| Original experiment | Validation accuracy | F1-score |
+|---|---:|---:|
+| Random Forest | 95.28% | 0.6180 |
+| Logistic Regression | 94.17% | 0.5934 |
+| Decision Tree | 93.12% | 0.5355 |
+| XGBoost | 95.56% | 0.5749 |
 
-### 1. Clone the repository
+These values are recorded in the uploaded notebook's output cells. The notebook does not establish that the full workflow was executed completely from top to bottom: the saved copy has execution counts for 51 of its 56 code cells, and some later model/inference cells are not executed. The Logistic Regression output also includes a convergence warning. Do not present the table as an independent reproduction or production benchmark.
 
-```bash
-git clone https://github.com/Ajithf/twitter-sentiment-analysis.git
-cd twitter-sentiment-analysis
-```
+## Reproducible training pipeline
 
-### 2. Create a virtual environment
+The maintained code in `src/sentiment_analysis.py` provides a clean baseline using scikit-learn Pipelines. Each model fits its own TF-IDF vocabulary on training data and reuses that same fitted transformation for validation and inference. This avoids the original notebook's separate train/test vectorizer problem.
 
-**Windows (PowerShell):**
+It compares:
+- Logistic Regression
+- Linear SVM
+- Multinomial Naive Bayes
 
-```powershell
-py -m venv .venv
-.venv\\Scripts\\Activate.ps1
-```
+It uses a stratified holdout split, saves the complete fitted pipeline, and exports model metrics and confusion matrices. The best pipeline is selected using weighted F1; macro-F1 should also be reviewed when classes are imbalanced.
 
-**macOS / Linux:**
+### Supported dataset formats
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-### 3. Install dependencies
-
-```bash
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
-
-### 4. Prepare the datasets
-
-The notebook expects datasets that are not included in this repository. Obtain them from an authorised source and place these files in a local `data/` directory:
-
-- `train_tweet.csv`
-- `test_tweets.csv`
-- `training.1600000.processed.noemoticon.csv`
-
-Do not commit datasets unless you have permission to redistribute them. Trained model files are also excluded.
-
-### 5. Run the notebook
-
-Start Jupyter Lab:
-
-```bash
-jupyter lab
-```
-
-Open `notebooks/Twitter_Sentiment_Analysis_Ajith_Francis_Santhiyagu.ipynb` and run cells in order. The notebook contains multiple experimental sections and dataset assumptions; it has not been independently revalidated end-to-end as part of this upload.
-
-## Reproducible training pipeline (recommended)
-
-A clean baseline pipeline is provided in `src/sentiment_analysis.py`. It uses a single scikit-learn `Pipeline` per model so the TF-IDF vocabulary is fitted only on training data and reused consistently for validation and inference. It compares Logistic Regression, Linear SVM and Multinomial Naive Bayes with a stratified holdout split, exports weighted metrics and confusion matrices, and saves the best complete pipeline (preprocessing + vectorizer + classifier).
-
-For the Kaggle-style dataset with `tweet` and `label` columns:
+**Kaggle-style CSV** with `tweet` and `label` columns:
 
 ```bash
 python -m src.sentiment_analysis --data data/train_tweet.csv --format tweet
 ```
 
-For the original six-column Sentiment140 CSV (labels 0 and 4):
+**Original six-column Sentiment140 CSV** (labels 0 and 4):
 
 ```bash
 python -m src.sentiment_analysis --data data/training.1600000.processed.noemoticon.csv --format sentiment140
 ```
 
-Generated models and reports are written to `models/` and are intentionally not committed. Run the automated checks with `pytest -q`. The GitHub Actions workflow runs these checks on pushes and pull requests.
+Install dependencies and run the tests:
 
-## Technical notes and limitations
+```bash
+python -m pip install -r requirements.txt
+pytest -q
+```
 
-- The notebook contains separate experiments using different datasets and label conventions. Check each dataset's labels before interpreting predictions.
-- In one earlier section, a separate vectorizer is fitted to the test data rather than reusing the training vectorizer. This can make train/test feature spaces incompatible.
-- The notebook scales text-derived features in one experiment. Review whether the selected scaler is appropriate for sparse text features.
-- The final Naive Bayes example assumes the model and vectorizer have been trained and saved before loading them.
-- Re-run the workflow in a clean environment and record fresh validation metrics before making performance claims.
+The GitHub Actions checks currently pass for the source-code unit tests and compilation. This does **not** mean the full dataset training has been executed: the CSV files are not in the repository and must be supplied locally from an authorised source. Generated model files and reports go to `models/` and are not committed.
 
-## Group-project attribution
+## Known limitations in the original notebook
 
-**Portfolio contributor:** Ajith Francis Santhiyagu  
-**GitHub:** [@Ajithf](https://github.com/Ajithf)
+- It uses machine-specific Google Drive paths; the portfolio notebook now documents a local `data/` folder.
+- One Bag-of-Words experiment fits a separate vectorizer to the test tweets instead of transforming them with the training-fitted vectorizer. Its test features therefore cannot be treated as a valid aligned prediction matrix.
+- The original preprocessing loops use hard-coded row counts rather than the actual dataset lengths.
+- A StandardScaler is applied to dense Bag-of-Words arrays; a sparse-friendly text pipeline is more suitable.
+- The Sentiment140 section creates validation and test partitions but does not report their evaluation metrics in the saved notebook outputs.
+- The supplied datasets use different label schemes. The Kaggle-style file uses binary labels (0/1); Sentiment140 uses 0/4 for negative/positive. These should not be mixed or described as three-class data without a dataset that actually includes neutral examples.
 
-The uploaded notebook's embedded Colab provenance contains a link to an earlier public notebook:
-[roshank1605A04/Twitter-Sentiment-Analysis](https://github.com/roshank1605A04/Twitter-Sentiment-Analysis/blob/master/Twitter_Sentiment.ipynb).
+## Data setup
 
-This source reference is disclosed for attribution transparency. The supplied materials did not identify the complete group-member list or establish ownership/licensing terms. Add all confirmed contributors and any required source acknowledgements before presenting the repository as the group's complete work or redistributing material.
+The source notebook expects these files, which are intentionally excluded from Git:
+
+- `train_tweet.csv`
+- `test_tweets.csv`
+- `training.1600000.processed.noemoticon.csv`
+
+Place authorised dataset copies in a local `data/` directory. Do not publish datasets unless their licence permits redistribution.
+
+## Attribution and provenance
+
+The original uploaded Colab notebook contains a `metadata.colab.provenance` entry whose `file_id` points to an earlier public notebook:
+
+[External notebook provenance reference](https://github.com/roshank1605A04/Twitter-Sentiment-Analysis/blob/master/Twitter_Sentiment.ipynb) (metadata timestamp: 16 August 2023, 18:33 UTC).
+
+This is an **external provenance reference embedded in the supplied notebook metadata**. It is not the owner URL of this repository and does not, by itself, establish the other account as a current group member or contributor. It is retained here so the notebook's history is transparent. Confirm the group's original source history, permissions and any required academic acknowledgement before presenting or redistributing the original material.
+
+**Portfolio repository owner:** [Ajithf](https://github.com/Ajithf)  
+**Portfolio contributor named for this group project:** Ajith Francis Santhiyagu.
 
 ---
 
-*Educational group project for portfolio demonstration. It is not a production sentiment-analysis service.*
+*Educational portfolio project. Model results should be re-run on the authorised source datasets before being used as current performance claims.*
