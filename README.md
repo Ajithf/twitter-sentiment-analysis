@@ -15,7 +15,7 @@ This repository presents the supplied group-project notebook and a separately ma
 
 ## Historical results recorded in the supplied notebook
 
-The original notebook's saved outputs include a 25% validation split of the Kaggle-style training data: 31,962 rows in the source training file, with 7,991 rows in the validation partition. These figures are **historical notebook outputs**, not results from the newer TF-IDF pipeline and not a fresh rerun.
+A second executed copy of the supplied notebook found in the uploaded materials has the same 56 original code-cell sources. In that copy, 51 of 56 code cells have an execution count and 39 contain saved outputs. Those outputs include a 25% validation split of the Kaggle-style training data: 31,962 rows in the source training file, with 7,991 rows in the validation partition. These figures are **historical notebook outputs**, not results from the newer TF-IDF pipeline and not a fresh rerun of the current GitHub notebook.
 
 | Original experiment | Validation accuracy | F1-score |
 |---|---:|---:|
@@ -24,7 +24,7 @@ The original notebook's saved outputs include a 25% validation split of the Kagg
 | Decision Tree | 93.12% | 0.5355 |
 | XGBoost | 95.56% | 0.5749 |
 
-These values are recorded in the uploaded notebook's output cells. The notebook does not establish that the full workflow was executed completely from top to bottom: the saved copy has execution counts for 51 of its 56 code cells, and some later model/inference cells are not executed. The Logistic Regression output also includes a convergence warning. Do not present the table as an independent reproduction or production benchmark.
+These values are recorded in the separate saved execution copy. Some later model/inference cells do not have execution counts, and the Logistic Regression output includes a convergence warning. Do not present the table as an independent reproduction or production benchmark. The notebook committed to this GitHub repository has not itself been executed: its code cells currently have no saved execution counts or outputs.
 
 ## Reproducible training pipeline
 
