@@ -121,7 +121,7 @@ The repository does not include trained model artefacts or datasets. The final p
 
 ## Author
 
-**Ajith Francis Santhiyagu**
+**Ajith Francis**
 
 GitHub: [@Ajithf](https://github.com/Ajithf)
 
