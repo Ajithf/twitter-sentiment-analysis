@@ -48,3 +48,27 @@ def test_build_models_has_three_pipelines():
     models = build_models()
     assert set(models) == {"Logistic Regression", "Linear SVM", "Multinomial Naive Bayes"}
     assert all(hasattr(model, "fit") and hasattr(model, "predict") for model in models.values())
+
+
+
+def test_train_and_evaluate_saves_selected_model_without_test_set_selection(tmp_path):
+    from src.sentiment_analysis import train_and_evaluate, predict_texts
+
+    negative = [f"this is bad awful terrible complaint number {i}" for i in range(30)]
+    positive = [f"this is good excellent happy success number {i}" for i in range(30)]
+    data = pd.DataFrame({
+        "text": negative + positive,
+        "label": [0] * len(negative) + [1] * len(positive),
+    })
+
+    comparison, _ = train_and_evaluate(data, output_dir=tmp_path)
+
+    assert len(comparison) == 3
+    assert comparison["selected_for_final_test"].sum() == 1
+    assert (tmp_path / "best_sentiment_pipeline.joblib").exists()
+    assert (tmp_path / "final_test_metrics.json").exists()
+    predictions = predict_texts(
+        tmp_path / "best_sentiment_pipeline.joblib",
+        ["this is a wonderful success", "this is an awful complaint"],
+    )
+    assert predictions["predicted_sentiment"].isin(["Negative", "Positive"]).all()
