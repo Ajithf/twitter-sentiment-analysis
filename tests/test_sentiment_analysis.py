@@ -70,5 +70,25 @@ def test_train_and_evaluate_saves_selected_model_without_test_set_selection(tmp_
     predictions = predict_texts(
         tmp_path / "best_sentiment_pipeline.joblib",
         ["this is a wonderful success", "this is an awful complaint"],
+        label_names={0: "Non-target", 1: "Target"},
     )
-    assert predictions["predicted_sentiment"].isin(["Negative", "Positive"]).all()
+    assert predictions["predicted_class"].isin(["Non-target", "Target"]).all()
+
+
+def test_predict_texts_uses_explicit_dataset_class_names(tmp_path):
+    from src.sentiment_analysis import train_and_evaluate, predict_texts
+
+    data = pd.DataFrame({
+        "text": [f"ordinary example message {i}" for i in range(20)]
+                + [f"target class example {i}" for i in range(20)],
+        "label": [0] * 20 + [1] * 20,
+    })
+    train_and_evaluate(data, output_dir=tmp_path)
+    predictions = predict_texts(
+        tmp_path / "best_sentiment_pipeline.joblib",
+        ["target class example", "ordinary example message"],
+        label_names={0: "Non-racist/non-sexist", 1: "Racist/sexist"},
+    )
+    assert set(predictions["predicted_class"]).issubset({
+        "Non-racist/non-sexist", "Racist/sexist"
+    })
