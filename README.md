@@ -27,6 +27,17 @@ A second executed copy of the supplied notebook found in the uploaded materials 
 
 These values are recorded in the separate saved execution copy. Some later model/inference cells do not have execution counts, and the Logistic Regression output includes a convergence warning. Do not present the table as an independent reproduction or production benchmark. The notebook committed to this GitHub repository has not itself been executed: its code cells currently have no saved execution counts or outputs.
 
+## Quick start
+
+Use Python 3.12 for the maintained TF-IDF pipeline. Install its focused dependencies and run the synthetic tests:
+
+```bash
+python -m pip install -r requirements-pipeline.txt
+python -m pytest -q
+```
+
+The original research notebook has additional requirements listed in `requirements.txt`. Source CSVs remain local in `data/`.
+
 ## Reproducible training pipeline
 
 The maintained code in `src/sentiment_analysis.py` provides a clean baseline using scikit-learn Pipelines. Each model fits its own TF-IDF vocabulary on training data and reuses that same fitted transformation for validation and inference. This avoids the original notebook's separate train/test vectorizer problem. Prediction display labels are now supplied explicitly for the selected dataset, rather than automatically interpreting every binary label as negative/positive sentiment.
@@ -36,7 +47,7 @@ It compares:
 - Linear SVM
 - Multinomial Naive Bayes
 
-It uses stratified training, validation and final test partitions. Model selection is performed on validation weighted F1 (with macro-F1 also reported), never on final test scores.
+Before stratified training, validation and final test partitioning, the pipeline drops missing/empty text, repeated normalised text, and rows whose identical normalised text has conflicting labels. It records aggregate counts in `data_audit.json` and checks that normalised text is disjoint across partitions. This mitigates exact-text leakage, not every kind of semantic or author overlap. Model selection is performed on validation weighted F1 (with macro-F1 also reported), never on final test scores.
 
 ### Supported dataset formats
 
@@ -55,11 +66,11 @@ python -m src.sentiment_analysis --data data/training.1600000.processed.noemotic
 Install dependencies and run the tests:
 
 ```bash
-python -m pip install -r requirements.txt
-pytest -q
+python -m pip install -r requirements-pipeline.txt
+python -m pytest -q
 ```
 
-The latest completed GitHub Actions check passed **7 unit tests** and Python source compilation (20 December 2026): [workflow run 50679583485](https://github.com/Ajithf/twitter-sentiment-analysis/actions/runs/50679583485). These automated checks use synthetic test data; they do not reproduce model performance on the original CSV datasets. This does **not** mean full dataset training has been executed: the CSV files are not in the repository and must be supplied locally from an authorised source. Generated model files and reports go to `models/` and are not committed.
+A prior GitHub Actions check passed 7 unit tests and Python source compilation (20 December 2026): [workflow run 50679583485](https://github.com/Ajithf/twitter-sentiment-analysis/actions/runs/50679583485). The expanded suite now includes nine synthetic test cases, including duplicate/conflicting-text handling and invalid source labels. [Current workflow status](https://github.com/Ajithf/twitter-sentiment-analysis/actions/workflows/quality-checks.yml). These automated checks use synthetic test data; they do not reproduce model performance on the original CSV datasets. This does **not** mean full dataset training has been executed: the CSV files are not in the repository and must be supplied locally from an authorised source. Generated model files and reports go to `models/` and are not committed.
 
 ## Known limitations in the original notebook
 
@@ -72,7 +83,7 @@ The latest completed GitHub Actions check passed **7 unit tests** and Python sou
 
 ## Licence and modification notice
 
-The supplied notebook contains code matching the linked public source notebook, which is published under **GNU GPL version 3**. This repository includes a copy of that licence in [LICENSE](LICENSE). The portfolio copy was modified on **20 December 2026** for local data paths, explicit group-project and source attribution, a reproducible supplementary TF-IDF pipeline, automated tests and documentation. These later portfolio-maintenance changes were prepared with AI assistance; they are not represented as original work from the earlier group submission. Retain the licence and source notices when sharing or modifying covered material.
+The supplied notebook contains code matching the linked public source notebook, which is published under **GNU GPL version 3**. This repository includes a copy of that licence in [LICENSE](LICENSE). The portfolio copy was modified on **20–21 December 2026** for local data paths, explicit group-project and source attribution, a reproducible supplementary TF-IDF pipeline, automated tests and documentation. These later portfolio-maintenance changes were prepared with AI assistance; they are not represented as original work from the earlier group submission. Retain the licence and source notices when sharing or modifying covered material.
 
 ## Real-data reproduction
 

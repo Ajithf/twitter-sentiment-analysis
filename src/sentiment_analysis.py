@@ -53,6 +53,8 @@ def load_tweet_csv(path: str | Path) -> pd.DataFrame:
     result["text"] = result["text"].fillna("").astype(str)
     result["label"] = pd.to_numeric(result["label"], errors="raise")
     result = result.dropna(subset=["label"])
+    if not result["label"].isin([0, 1]).all():
+        raise ValueError("Tweet CSV labels must be binary 0 or 1.")
     if result.empty:
         raise ValueError("The labelled dataset is empty.")
     return result
@@ -65,8 +67,10 @@ def load_sentiment140(path: str | Path) -> pd.DataFrame:
         raise ValueError(f"Sentiment140 expects 6 columns; found {frame.shape[1]}.")
     frame.columns = ["label", "id", "date", "query", "user", "text"]
     result = frame[["text", "label"]].copy()
+    result = result.dropna(subset=["label"])
+    if not result["label"].isin([0, 4]).all():
+        raise ValueError("Original Sentiment140 labels must be 0 or 4.")
     result["label"] = result["label"].replace({4: 1, 0: 0})
-    result = result[result["label"].isin([0, 1])]
     result["text"] = result["text"].fillna("").astype(str)
     if result.empty:
         raise ValueError("No supported Sentiment140 labels (0 or 4) were found.")
@@ -111,6 +115,34 @@ def evaluate_model(model: Pipeline, x_test: pd.Series, y_test: pd.Series) -> dic
     }
 
 
+def clean_training_data(data: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, int]]:
+    """Remove empty text, exact normalised duplicates and conflicting labels.
+
+    Identical normalised text must not cross dataset partitions. Conflicting
+    labels for the same text are excluded rather than arbitrarily resolved.
+    """
+    original = len(data)
+    data = data[["text", "label"]].dropna().copy()
+    data["label"] = pd.to_numeric(data["label"], errors="raise")
+    if not data["label"].isin([0, 1]).all():
+        raise ValueError("Training labels must be binary 0 or 1.")
+    data["text"] = data["text"].map(preprocess_text)
+    data = data[data["text"].str.len() > 0].copy()
+    empty_or_missing = original - len(data)
+    contradictory = data.groupby("text")["label"].transform("nunique").gt(1)
+    conflicting_rows = int(contradictory.sum())
+    data = data.loc[~contradictory]
+    duplicate_rows = int(data.duplicated(subset="text").sum())
+    data = data.drop_duplicates(subset="text").copy()
+    return data, {
+        "original_rows": original,
+        "empty_or_missing_rows_removed": empty_or_missing,
+        "conflicting_label_rows_removed": conflicting_rows,
+        "duplicate_rows_removed": duplicate_rows,
+        "clean_rows": len(data),
+    }
+
+
 def train_and_evaluate(
     data: pd.DataFrame,
     output_dir: str | Path = "models",
@@ -121,9 +153,7 @@ def train_and_evaluate(
     if not 0 < test_size < 1 or not 0 < validation_fraction < 1:
         raise ValueError("test_size and validation_fraction must be between 0 and 1.")
 
-    data = data[["text", "label"]].dropna().copy()
-    data["text"] = data["text"].map(preprocess_text)
-    data = data[data["text"].str.len() > 0]
+    data, data_audit = clean_training_data(data)
     if data["label"].nunique() < 2:
         raise ValueError("At least two distinct sentiment classes are required.")
     counts = data["label"].value_counts()
@@ -141,6 +171,14 @@ def train_and_evaluate(
 
     output = Path(output_dir)
     output.mkdir(parents=True, exist_ok=True)
+    if (set(x_train) & set(x_validation) or set(x_train) & set(x_test)
+            or set(x_validation) & set(x_test)):
+        raise RuntimeError("Identical normalised text crosses evaluation splits.")
+    data_audit.update(train_rows=len(x_train), validation_rows=len(x_validation),
+                      test_rows=len(x_test))
+    (output / "data_audit.json").write_text(
+        json.dumps(data_audit, indent=2) + "\n", encoding="utf-8"
+    )
     fitted: dict[str, Pipeline] = {}
     rows = []
     validation_metrics: dict[str, dict[str, Any]] = {}

@@ -1,5 +1,4 @@
 import pandas as pd
-import pytest
 
 import sys
 from pathlib import Path
@@ -68,6 +67,7 @@ def test_train_and_evaluate_saves_selected_model_without_test_set_selection(tmp_
     assert (tmp_path / "best_sentiment_pipeline.joblib").exists()
     assert (tmp_path / "best_model.txt").read_text(encoding="utf-8").endswith("\n")
     assert (tmp_path / "final_test_metrics.json").exists()
+    assert (tmp_path / "data_audit.json").exists()
     predictions = predict_texts(
         tmp_path / "best_sentiment_pipeline.joblib",
         ["this is a wonderful success", "this is an awful complaint"],
@@ -93,3 +93,28 @@ def test_predict_texts_uses_explicit_dataset_class_names(tmp_path):
     assert set(predictions["predicted_class"]).issubset({
         "Non-racist/non-sexist", "Racist/sexist"
     })
+
+
+def test_clean_training_data_excludes_duplicate_and_conflicting_text():
+    from src.sentiment_analysis import clean_training_data
+    data = pd.DataFrame({
+        "text": ["Good!", "GOOD", "same", "SAME!", "bad", None],
+        "label": [1, 1, 1, 0, 0, 1],
+    })
+    cleaned, audit = clean_training_data(data)
+    assert cleaned["text"].tolist() == ["good", "bad"]
+    assert audit["duplicate_rows_removed"] == 1
+    assert audit["conflicting_label_rows_removed"] == 2
+    assert audit["empty_or_missing_rows_removed"] == 1
+
+
+def test_invalid_original_sentiment140_label_rejected(tmp_path):
+    path = tmp_path / "invalid.csv"
+    pd.DataFrame([[1, 1, "date", "NO_QUERY", "user", "invalid"]]).to_csv(
+        path, index=False, header=False)
+    try:
+        load_sentiment140(path)
+    except ValueError as error:
+        assert "0 or 4" in str(error)
+    else:
+        raise AssertionError("Invalid Sentiment140 label accepted")

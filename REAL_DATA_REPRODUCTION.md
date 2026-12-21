@@ -1,7 +1,7 @@
 # Real-Dataset Reproduction Guide
 
 **Project owner:** Ajith Francis Santhiyagu  
-**Last updated:** 20 December 2026
+**Last updated:** 21 December 2026
 
 This guide separates automated code checks from actual model validation on the source datasets. The GitHub Actions tests use small synthetic data; they do not train on the original CSV files.
 
@@ -31,7 +31,7 @@ python -m venv .venv
 # source .venv/bin/activate
 
 python -m pip install --upgrade pip
-pip install -r requirements.txt
+pip install -r requirements-pipeline.txt
 pytest -q
 python -m compileall -q src tests
 ```
@@ -45,6 +45,7 @@ python -m src.sentiment_analysis --data data/train_tweet.csv --format tweet --ou
 ```
 
 Review and preserve:
+- `models/kaggle_tweet/data_audit.json`
 - `models/kaggle_tweet/model_comparison.csv`
 - `models/kaggle_tweet/validation_metrics.json`
 - `models/kaggle_tweet/final_test_metrics.json`
@@ -58,10 +59,11 @@ Interpret the test metrics as racist/sexist detection (not sentiment polarity). 
 python -m src.sentiment_analysis --data data/training.1600000.processed.noemoticon.csv --format sentiment140 --output models/sentiment140
 ```
 
-Review and preserve the same four output files in `models/sentiment140/`. The loader converts original labels 0 and 4 to 0 and 1 for modelling; describe the classes as negative and positive.
+Review and preserve the same five output files in `models/sentiment140/`. The loader converts original labels 0 and 4 to 0 and 1 for modelling; describe the classes as negative and positive.
 
 ## 5. Important methodological limitations
 
+- Identical normalised text is deduplicated, conflicting labels are excluded, and text disjointness is checked across splits; near-duplicates and shared authors may still cause leakage.
 - The pipeline selects a model on a validation partition, refits the selected model on training plus validation, and only then evaluates once on the untouched test set.
 - The current baseline uses one stratified random split. It is not time-based evaluation or production validation.
 - The Kaggle-style test file has no labels; do not calculate test accuracy from it. It is suitable for competition-style predictions only when you have the relevant submission requirements.
@@ -70,4 +72,4 @@ Review and preserve the same four output files in `models/sentiment140/`. The lo
 
 ## 6. Evidence to attach to your portfolio
 
-Save the command output, the four model artefacts/reports listed above, package versions, dataset source/licence information, and a short explanation of what you personally changed or implemented. Keep the original group-project acknowledgements and clearly label the supplementary pipeline as AI-assisted portfolio maintenance unless you independently rewrite and understand it.
+Save the command output, the five model artefacts/reports listed above, package versions, dataset source/licence information, and a short explanation of what you personally changed or implemented. Keep the original group-project acknowledgements and clearly label the supplementary pipeline as AI-assisted portfolio maintenance unless you independently rewrite and understand it.
