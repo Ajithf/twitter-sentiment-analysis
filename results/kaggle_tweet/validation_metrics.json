@@ -1,0 +1,134 @@
+{
+  "Logistic Regression": {
+    "accuracy": 0.9255477557966391,
+    "precision_weighted": 0.9488447214063189,
+    "recall_weighted": 0.9255477557966391,
+    "f1_weighted": 0.9339441219376389,
+    "f1_macro": 0.7746093420376351,
+    "confusion_matrix": [
+      [
+        4099,
+        282
+      ],
+      [
+        68,
+        252
+      ]
+    ],
+    "classification_report": {
+      "0": {
+        "precision": 0.9836813054955603,
+        "recall": 0.9356311344441908,
+        "f1-score": 0.9590547496490407,
+        "support": 4381.0
+      },
+      "1": {
+        "precision": 0.47191011235955055,
+        "recall": 0.7875,
+        "f1-score": 0.5901639344262295,
+        "support": 320.0
+      },
+      "accuracy": 0.9255477557966391,
+      "macro avg": {
+        "precision": 0.7277957089275554,
+        "recall": 0.8615655672220954,
+        "f1-score": 0.7746093420376351,
+        "support": 4701.0
+      },
+      "weighted avg": {
+        "precision": 0.9488447214063189,
+        "recall": 0.9255477557966391,
+        "f1-score": 0.9339441219376389,
+        "support": 4701.0
+      }
+    }
+  },
+  "Linear SVM": {
+    "accuracy": 0.9517124016166773,
+    "precision_weighted": 0.9513657379664292,
+    "recall_weighted": 0.9517124016166773,
+    "f1_weighted": 0.9515360626657378,
+    "f1_macro": 0.8083135667126815,
+    "confusion_matrix": [
+      [
+        4270,
+        111
+      ],
+      [
+        116,
+        204
+      ]
+    ],
+    "classification_report": {
+      "0": {
+        "precision": 0.9735522115823073,
+        "recall": 0.9746633188769688,
+        "f1-score": 0.974107448385993,
+        "support": 4381.0
+      },
+      "1": {
+        "precision": 0.6476190476190476,
+        "recall": 0.6375,
+        "f1-score": 0.6425196850393701,
+        "support": 320.0
+      },
+      "accuracy": 0.9517124016166773,
+      "macro avg": {
+        "precision": 0.8105856296006775,
+        "recall": 0.8060816594384843,
+        "f1-score": 0.8083135667126815,
+        "support": 4701.0
+      },
+      "weighted avg": {
+        "precision": 0.9513657379664292,
+        "recall": 0.9517124016166773,
+        "f1-score": 0.9515360626657378,
+        "support": 4701.0
+      }
+    }
+  },
+  "Multinomial Naive Bayes": {
+    "accuracy": 0.9383109976600723,
+    "precision_weighted": 0.942140972114917,
+    "recall_weighted": 0.9383109976600723,
+    "f1_weighted": 0.9137422942125321,
+    "f1_macro": 0.5696957262799066,
+    "confusion_matrix": [
+      [
+        4381,
+        0
+      ],
+      [
+        290,
+        30
+      ]
+    ],
+    "classification_report": {
+      "0": {
+        "precision": 0.9379147934061229,
+        "recall": 1.0,
+        "f1-score": 0.9679628811312417,
+        "support": 4381.0
+      },
+      "1": {
+        "precision": 1.0,
+        "recall": 0.09375,
+        "f1-score": 0.17142857142857143,
+        "support": 320.0
+      },
+      "accuracy": 0.9383109976600723,
+      "macro avg": {
+        "precision": 0.9689573967030615,
+        "recall": 0.546875,
+        "f1-score": 0.5696957262799066,
+        "support": 4701.0
+      },
+      "weighted avg": {
+        "precision": 0.942140972114917,
+        "recall": 0.9383109976600723,
+        "f1-score": 0.9137422942125321,
+        "support": 4701.0
+      }
+    }
+  }
+}

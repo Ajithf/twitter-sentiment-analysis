@@ -1,0 +1,53 @@
+{
+  "filename": "train_tweet.csv",
+  "sha256": "4f1bfabc2908029734fb2acd34028a8dfd1b92098bddfe60b0f0836c964e26ab",
+  "raw_rows": 31962,
+  "raw_columns": 3,
+  "missing_values": 0,
+  "label_counts_before_cleaning": {
+    "0": 29720,
+    "1": 2242
+  },
+  "cleanup": {
+    "original_rows": 31962,
+    "empty_or_missing_rows_removed": 0,
+    "conflicting_label_rows_removed": 2,
+    "duplicate_rows_removed": 2579,
+    "clean_rows": 29381
+  },
+  "label_counts_after_cleaning": {
+    "0": 27378,
+    "1": 2003
+  },
+  "raw_character_length_by_model_label": {
+    "0": {
+      "count": 29720.0,
+      "mean": 84.329,
+      "std": 29.566,
+      "min": 11.0,
+      "25%": 62.0,
+      "50%": 88.0,
+      "75%": 107.0,
+      "max": 274.0
+    },
+    "1": {
+      "count": 2242.0,
+      "mean": 90.188,
+      "std": 27.376,
+      "min": 12.0,
+      "25%": 69.0,
+      "50%": 96.0,
+      "75%": 111.0,
+      "max": 152.0
+    }
+  },
+  "python": "3.12.16",
+  "pandas": "2.2.3",
+  "numpy": "2.3.5",
+  "scikit_learn": "1.8.0",
+  "joblib": "1.5.3",
+  "pipeline_source_sha256": "69485b3054273800660662a353ed7dfcb9bda6297dc148370829bc20f9955e2e",
+  "split_seed": 42,
+  "test_size": 0.2,
+  "validation_fraction_of_train_val": 0.2
+}

@@ -1,0 +1,6 @@
+{
+  "source_test_rows": 17197,
+  "predicted_non_target": 16044,
+  "predicted_racist_or_sexist": 1153,
+  "note": "Unlabelled competition data; these counts are not accuracy or verified labels."
+}

@@ -1,0 +1,45 @@
+{
+  "selected_model": "Logistic Regression",
+  "accuracy": 0.8196440940022519,
+  "precision_weighted": 0.8198526619886668,
+  "recall_weighted": 0.8196440940022519,
+  "f1_weighted": 0.8196311900026964,
+  "f1_macro": 0.819637634916258,
+  "confusion_matrix": [
+    [
+      123933,
+      29292
+    ],
+    [
+      25650,
+      125756
+    ]
+  ],
+  "classification_report": {
+    "0": {
+      "precision": 0.8285232947594312,
+      "recall": 0.8088301517376407,
+      "f1-score": 0.818558294364746,
+      "support": 153225.0
+    },
+    "1": {
+      "precision": 0.8110778597595584,
+      "recall": 0.8305879555631878,
+      "f1-score": 0.82071697546777,
+      "support": 151406.0
+    },
+    "accuracy": 0.8196440940022519,
+    "macro avg": {
+      "precision": 0.8198005772594947,
+      "recall": 0.8197090536504142,
+      "f1-score": 0.819637634916258,
+      "support": 304631.0
+    },
+    "weighted avg": {
+      "precision": 0.8198526619886668,
+      "recall": 0.8196440940022519,
+      "f1-score": 0.8196311900026964,
+      "support": 304631.0
+    }
+  }
+}

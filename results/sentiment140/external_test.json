@@ -1,0 +1,58 @@
+{
+  "source_test_rows": 498,
+  "binary_rows": 359,
+  "neutral_or_other_excluded": 139,
+  "external_cleaning": {
+    "original_rows": 359,
+    "empty_or_missing_rows_removed": 0,
+    "conflicting_label_rows_removed": 0,
+    "duplicate_rows_removed": 0,
+    "clean_rows": 359
+  },
+  "training_text_overlaps_excluded": 6,
+  "evaluated_rows": 353,
+  "selected_model": "Logistic Regression",
+  "accuracy": 0.8385269121813032,
+  "precision_weighted": 0.8432323865011383,
+  "recall_weighted": 0.8385269121813032,
+  "f1_weighted": 0.8378707768281259,
+  "f1_macro": 0.8377770432062435,
+  "confusion_matrix": [
+    [
+      136,
+      39
+    ],
+    [
+      18,
+      160
+    ]
+  ],
+  "classification_report": {
+    "0": {
+      "precision": 0.8831168831168831,
+      "recall": 0.7771428571428571,
+      "f1-score": 0.8267477203647416,
+      "support": 175.0
+    },
+    "1": {
+      "precision": 0.8040201005025126,
+      "recall": 0.898876404494382,
+      "f1-score": 0.8488063660477454,
+      "support": 178.0
+    },
+    "accuracy": 0.8385269121813032,
+    "macro avg": {
+      "precision": 0.8435684918096978,
+      "recall": 0.8380096308186196,
+      "f1-score": 0.8377770432062435,
+      "support": 353.0
+    },
+    "weighted avg": {
+      "precision": 0.8432323865011383,
+      "recall": 0.8385269121813032,
+      "f1-score": 0.8378707768281259,
+      "support": 353.0
+    }
+  },
+  "note": "Binary subset of small manual test; no model selection or threshold tuning on it."
+}

@@ -1,0 +1,10 @@
+{
+  "original_rows": 1600000,
+  "empty_or_missing_rows_removed": 0,
+  "conflicting_label_rows_removed": 33173,
+  "duplicate_rows_removed": 43672,
+  "clean_rows": 1523155,
+  "train_rows": 974819,
+  "validation_rows": 243705,
+  "test_rows": 304631
+}

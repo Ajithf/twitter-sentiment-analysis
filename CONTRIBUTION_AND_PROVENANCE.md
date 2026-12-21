@@ -2,9 +2,11 @@
 
 **Repository:** [Ajithf/twitter-sentiment-analysis](https://github.com/Ajithf/twitter-sentiment-analysis)  
 **Portfolio owner:** [Ajithf](https://github.com/Ajithf) — Ajith Francis Santhiyagu  
-**Audit updated:** 20 December 2026
+**Audit updated:** 20–21 December 2026
 
 This note separates repository ownership, the supplied group-project material, recorded notebook outputs, and subsequent portfolio engineering work. It is intended to make the project's history understandable and avoid overstating individual authorship or validation.
+
+> **Validation follow-up (21 December 2026):** The maintained AI-assisted TF-IDF pipeline was executed on both public source datasets. Full aggregate results and source fingerprints are in [results/README.md](results/README.md). These are new maintenance results and do not establish original group-member authorship or independently reproduce every historical notebook experiment.
 
 ## 1. Why another GitHub account appears in the notebook metadata
 

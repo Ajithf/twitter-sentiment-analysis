@@ -35,6 +35,7 @@ Thumbs.db
 /data/
 *.csv
 !sample_*.csv
+!results/**/*.csv
 /models/
 
 # Test and Python caches

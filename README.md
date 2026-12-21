@@ -4,6 +4,17 @@
 
 This repository presents the supplied group-project notebook and a separately maintained, reproducible baseline pipeline. The original coursework notebook contains two separate tasks: (1) the Kaggle-style `train_tweet.csv` data is racist/sexist tweet detection, where label 0 means other/non-target and label 1 means racist/sexist; (2) the separate Sentiment140 CSV is polarity classification, where 0 means negative and 4 means positive. These are not one three-class sentiment task. This repository does **not** claim that Ajith was the sole author of the original group work. The full group-member list should be added only after it is confirmed from the coursework records.
 
+## Real-data validation — 21 December 2026
+
+The maintained TF-IDF pipeline was run on source datasets, not merely synthetic fixtures. Exact dataset fingerprints, cleaning counts, validation comparisons and held-out metrics are published in [the real-data report](results/README.md). The original group notebook remains archival.
+
+| Dataset / task | Best model | Holdout accuracy | Macro-F1 |
+|---|---|---:|---:|
+| Analytics Vidhya racist/sexist detection (5,877 test rows) | Linear SVM | 95.85% | 83.17% |
+| Sentiment140 negative/positive polarity (304,631 test rows) | Logistic Regression | 81.96% | 81.96% |
+
+Both datasets were trained and evaluated with all three candidate models and validation-only selection. Source tweets and trained models remain local; results are aggregate only.
+
 ## What the original notebook explored
 
 - Exploratory analysis of tweet labels, text length and word frequencies
@@ -34,9 +45,10 @@ Use Python 3.12 for the maintained TF-IDF pipeline. Install its focused dependen
 ```bash
 python -m pip install -r requirements-pipeline.txt
 python -m pytest -q
+python scripts/download_datasets.py
 ```
 
-The original research notebook has additional requirements listed in `requirements.txt`. Source CSVs remain local in `data/`.
+The download helper verifies source checksums and retains the CSVs locally. The original research notebook has additional requirements listed in `requirements.txt`. Source CSVs remain local in `data/`.
 
 ## Reproducible training pipeline
 
@@ -54,13 +66,13 @@ Before stratified training, validation and final test partitioning, the pipeline
 **Kaggle-style CSV** with `tweet` and `label` columns (0 = other/non-racist/non-sexist; 1 = racist/sexist):
 
 ```bash
-python -m src.sentiment_analysis --data data/train_tweet.csv --format tweet
+python -m src.sentiment_analysis --data data/train_tweet.csv --format tweet --output models/kaggle_tweet
 ```
 
 **Original six-column Sentiment140 CSV** (labels 0 and 4):
 
 ```bash
-python -m src.sentiment_analysis --data data/training.1600000.processed.noemoticon.csv --format sentiment140
+python -m src.sentiment_analysis --data data/training.1600000.processed.noemoticon.csv --format sentiment140 --output models/sentiment140
 ```
 
 Install dependencies and run the tests:
@@ -70,7 +82,7 @@ python -m pip install -r requirements-pipeline.txt
 python -m pytest -q
 ```
 
-A prior GitHub Actions check passed 7 unit tests and Python source compilation (20 December 2026): [workflow run 50679583485](https://github.com/Ajithf/twitter-sentiment-analysis/actions/runs/50679583485). The expanded suite now includes nine synthetic test cases, including duplicate/conflicting-text handling and invalid source labels. [Current workflow status](https://github.com/Ajithf/twitter-sentiment-analysis/actions/workflows/quality-checks.yml). These automated checks use synthetic test data; they do not reproduce model performance on the original CSV datasets. This does **not** mean full dataset training has been executed: the CSV files are not in the repository and must be supplied locally from an authorised source. Generated model files and reports go to `models/` and are not committed.
+A prior GitHub Actions check passed 7 unit tests and Python source compilation (20 December 2026): [workflow run 50679583485](https://github.com/Ajithf/twitter-sentiment-analysis/actions/runs/50679583485). The expanded suite additionally checks duplicate/conflicting-text handling, invalid source labels, verified downloads and protection of existing local files. [Current workflow status](https://github.com/Ajithf/twitter-sentiment-analysis/actions/workflows/quality-checks.yml). These automated checks use synthetic test data; they do not reproduce model performance on the original CSV datasets. Separate real-data runs are documented in [aggregate results](results/README.md); the CSV files are not committed. Generated models and local reports go to `models/` and are ignored; only aggregate verified reports are checked in.
 
 ## Known limitations in the original notebook
 
@@ -97,7 +109,7 @@ The source notebook expects these files, which are intentionally excluded from G
 - `test_tweets.csv`
 - `training.1600000.processed.noemoticon.csv`
 
-Place authorised dataset copies in a local `data/` directory. Do not publish datasets unless their licence permits redistribution.
+Review the data-source terms, then run `python scripts/download_datasets.py` to download and verify both datasets locally (including their test files). Do not publish datasets or trained model artefacts unless permitted.
 
 ## Attribution and provenance
 
@@ -112,4 +124,4 @@ The referenced source repository publishes the notebook under GNU GPL version 3.
 
 ---
 
-*Educational portfolio project. Model results should be re-run on the authorised source datasets before being used as current performance claims.*
+*Educational portfolio project. The committed aggregate results document the maintained pipeline's fixed splits; they are not production-validation evidence.*
