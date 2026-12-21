@@ -46,8 +46,10 @@
   "numpy": "2.3.5",
   "scikit_learn": "1.8.0",
   "joblib": "1.5.3",
-  "pipeline_source_sha256": "69485b3054273800660662a353ed7dfcb9bda6297dc148370829bc20f9955e2e",
+  "pipeline_source_sha256": "62423c2461bc50e0e274bd4170978d7c101af63ff55c9625793b50a3d96d46d6",
   "split_seed": 42,
   "test_size": 0.2,
-  "validation_fraction_of_train_val": 0.2
+  "validation_fraction_of_train_val": 0.2,
+  "previous_pipeline_source_sha256": "69485b3054273800660662a353ed7dfcb9bda6297dc148370829bc20f9955e2e",
+  "rerun_note": "21 December 2026: reran with progress output and canonical CLI model serialization; data audit, model comparison, validation, holdout and external aggregate files matched byte-for-byte. Source dataset audit values unchanged."
 }

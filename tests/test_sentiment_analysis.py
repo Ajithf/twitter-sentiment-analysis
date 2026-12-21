@@ -118,3 +118,22 @@ def test_invalid_original_sentiment140_label_rejected(tmp_path):
         assert "0 or 4" in str(error)
     else:
         raise AssertionError("Invalid Sentiment140 label accepted")
+
+
+def test_cli_artifact_can_be_loaded_from_another_process(tmp_path):
+    import subprocess
+
+    data = tmp_path / "tweets.csv"
+    output = tmp_path / "model"
+    pd.DataFrame({"tweet": [f"bad awful complaint example {i}" for i in range(20)]
+                           + [f"good wonderful happy example {i}" for i in range(20)],
+                  "label": [0] * 20 + [1] * 20}).to_csv(data, index=False)
+    subprocess.run([sys.executable, "-m", "src.sentiment_analysis",
+                    "--data", str(data), "--output", str(output)],
+                   cwd=PROJECT_ROOT, check=True)
+    # A second process must be able to load the preprocessor by its canonical name.
+    subprocess.run([sys.executable, "-c",
+                    "from src.sentiment_analysis import predict_texts; "
+                    "import sys; print(predict_texts(sys.argv[1], ['good wonderful']))",
+                    str(output / "best_sentiment_pipeline.joblib")],
+                   cwd=PROJECT_ROOT, check=True)

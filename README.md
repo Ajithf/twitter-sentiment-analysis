@@ -4,6 +4,23 @@
 
 This repository presents the supplied group-project notebook and a separately maintained, reproducible baseline pipeline. The original coursework notebook contains two separate tasks: (1) the Kaggle-style `train_tweet.csv` data is racist/sexist tweet detection, where label 0 means other/non-target and label 1 means racist/sexist; (2) the separate Sentiment140 CSV is polarity classification, where 0 means negative and 4 means positive. These are not one three-class sentiment task. This repository does **not** claim that Ajith was the sole author of the original group work. The full group-member list should be added only after it is confirmed from the coursework records.
 
+## Start here — run the project
+
+From a cloned repository with Python 3.12:
+
+```bash
+python scripts/run_project.py results
+```
+
+This prints the committed real-data metrics immediately, without datasets or extra packages. To compute fresh synthetic evaluation and example predictions:
+
+```bash
+python -m pip install -r requirements-pipeline.txt
+python scripts/run_project.py demo
+```
+
+See the **[step-by-step run guide](RUN_GUIDE.md)** for cloning, setup, full real-data training, predicting new text, expected output, troubleshooting and **[measured runtime](results/RUNTIME.md)**. Synthetic demo metrics are not real-data performance.
+
 ## Real-data validation — 21 December 2026
 
 The maintained TF-IDF pipeline was run on source datasets, not merely synthetic fixtures. Exact dataset fingerprints, cleaning counts, validation comparisons and held-out metrics are published in [the real-data report](results/README.md). The original group notebook remains archival.
@@ -82,7 +99,7 @@ python -m pip install -r requirements-pipeline.txt
 python -m pytest -q
 ```
 
-A prior GitHub Actions check passed 7 unit tests and Python source compilation (20 December 2026): [workflow run 50679583485](https://github.com/Ajithf/twitter-sentiment-analysis/actions/runs/50679583485). The expanded suite additionally checks duplicate/conflicting-text handling, invalid source labels, verified downloads and protection of existing local files. [Current workflow status](https://github.com/Ajithf/twitter-sentiment-analysis/actions/workflows/quality-checks.yml). These automated checks use synthetic test data; they do not reproduce model performance on the original CSV datasets. Separate real-data runs are documented in [aggregate results](results/README.md); the CSV files are not committed. Generated models and local reports go to `models/` and are ignored; only aggregate verified reports are checked in.
+A prior GitHub Actions check passed 7 unit tests and Python source compilation (20 December 2026): [workflow run 50679583485](https://github.com/Ajithf/twitter-sentiment-analysis/actions/runs/50679583485). The expanded suite (14 tests passed locally on 21 December 2026) additionally checks duplicate/conflicting-text handling, invalid source labels, verified downloads, source-evidence consistency, protection of existing local files and cross-process loading of CLI-trained models. The reviewer entry point is also exercised in CI. [Current workflow status](https://github.com/Ajithf/twitter-sentiment-analysis/actions/workflows/quality-checks.yml). These automated checks use synthetic test data; they do not reproduce model performance on the original CSV datasets. Separate real-data runs are documented in [aggregate results](results/README.md); the CSV files are not committed. Generated models and local reports go to `models/` and are ignored; only aggregate verified reports are checked in.
 
 ## Known limitations in the original notebook
 
@@ -95,7 +112,7 @@ A prior GitHub Actions check passed 7 unit tests and Python source compilation (
 
 ## Licence and modification notice
 
-The supplied notebook contains code matching the linked public source notebook, which is published under **GNU GPL version 3**. This repository includes a copy of that licence in [LICENSE](LICENSE). The portfolio copy was modified on **20–21 December 2026** for local data paths, explicit group-project and source attribution, a reproducible supplementary TF-IDF pipeline, automated tests and documentation. These later portfolio-maintenance changes were prepared with AI assistance; they are not represented as original work from the earlier group submission. Retain the licence and source notices when sharing or modifying covered material.
+The supplied notebook contains code matching the linked public source notebook, which is published under **GNU GPL version 3**. This repository includes a copy of that licence in [LICENSE](LICENSE). The portfolio copy was modified on **20–21 December 2026** for local data paths, explicit group-project and source attribution, a reproducible supplementary TF-IDF pipeline, automated tests, reviewer run modes, elapsed-time reporting, canonical model serialization and documentation. These later portfolio-maintenance changes were prepared with AI assistance; they are not represented as original work from the earlier group submission. Retain the licence and source notices when sharing or modifying covered material.
 
 ## Real-data reproduction
 

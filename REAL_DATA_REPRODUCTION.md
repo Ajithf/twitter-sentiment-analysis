@@ -5,6 +5,8 @@
 
 This guide separates automated code checks from actual model validation on the source datasets. The GitHub Actions tests use small synthetic data; separate actual source dataset runs are documented in [the verified aggregate results](results/README.md).
 
+For the simplest reviewer commands, setup, troubleshooting and observed execution times, see the [run guide](RUN_GUIDE.md).
+
 ## 1. Files to provide locally
 
 Review the original source terms, then run the checksum-verifying downloader:

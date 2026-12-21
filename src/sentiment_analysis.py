@@ -10,6 +10,7 @@ import argparse
 import json
 import re
 from pathlib import Path
+from time import perf_counter
 from typing import Any
 
 import joblib
@@ -153,6 +154,7 @@ def train_and_evaluate(
     if not 0 < test_size < 1 or not 0 < validation_fraction < 1:
         raise ValueError("test_size and validation_fraction must be between 0 and 1.")
 
+    print("Cleaning and splitting labelled data...", flush=True)
     data, data_audit = clean_training_data(data)
     if data["label"].nunique() < 2:
         raise ValueError("At least two distinct sentiment classes are required.")
@@ -184,10 +186,13 @@ def train_and_evaluate(
     validation_metrics: dict[str, dict[str, Any]] = {}
 
     for name, model in build_models().items():
+        started = perf_counter()
+        print(f"Fitting and validating {name}...", flush=True)
         model.fit(x_train, y_train)
         fitted[name] = model
         metrics = evaluate_model(model, x_validation, y_validation)
         validation_metrics[name] = metrics
+        print(f"{name} validation completed in {perf_counter() - started:.2f}s", flush=True)
         rows.append({
             "model": name,
             "validation_accuracy": metrics["accuracy"],
@@ -208,8 +213,11 @@ def train_and_evaluate(
     # Refit only the selected model on train + validation before the final test.
     x_train_final = pd.concat([x_train, x_validation])
     y_train_final = pd.concat([y_train, y_validation])
+    print(f"Refitting selected model ({best_name}) and evaluating holdout...", flush=True)
+    started = perf_counter()
     best_model.fit(x_train_final, y_train_final)
     test_metrics = evaluate_model(best_model, x_test, y_test)
+    print(f"Final evaluation completed in {perf_counter() - started:.2f}s", flush=True)
 
     results["selected_for_final_test"] = results["model"].eq(best_name)
     results.to_csv(output / "model_comparison.csv", index=False)
@@ -262,4 +270,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    # Persist the canonical module path in joblib pipelines, not __main__.
+    from src.sentiment_analysis import main as canonical_main
+    canonical_main()

@@ -2,6 +2,8 @@
 
 AI-assisted portfolio maintenance ran the maintained TF-IDF pipeline against the original public source datasets. The original coursework notebook is preserved separately as historical work; its leakage-prone experiments are not presented as fresh benchmarks. No raw tweets, personal identifiers or trained model files are published.
 
+The reviewer runner re-executed both full datasets on 21 December 2026, including the supplemental external tests, and every committed aggregate data-audit, model-comparison, validation, holdout and external-test file matched byte-for-byte. The updated source audits retain the prior pipeline hash and record the current code fingerprint. See [measured runtime and stage breakdown](RUNTIME.md) and the [reviewer run guide](../RUN_GUIDE.md).
+
 ## Dataset sources and fingerprints
 
 | Dataset | Raw labelled rows | Clean rows | Holdout rows |

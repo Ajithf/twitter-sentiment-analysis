@@ -26,3 +26,8 @@ jobs:
         run: pytest -q
       - name: Compile source
         run: python -m compileall -q src scripts tests
+
+      - name: Verify reviewer entry point without real data
+        run: |
+          python -S scripts/run_project.py results
+          python scripts/run_project.py demo
