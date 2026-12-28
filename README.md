@@ -103,7 +103,7 @@ A prior GitHub Actions check passed 7 unit tests and Python source compilation (
 
 ## Dependency security
 
-See [dependency security status](SECURITY.md). The supported TF-IDF pipeline uses a lightweight environment; the archival notebook has a broader dependency set. The separate security workflow reports published advisories alongside the functional CI checks.
+See [dependency security status](SECURITY.md). The supported TF-IDF pipeline uses a lightweight environment; the archival notebook has a broader dependency set. The supported TF-IDF pipeline and optional archival notebook dependencies have separate audit workflows, with both statuses reported alongside functional CI checks.
 
 ## Known limitations in the original notebook
 
