@@ -101,6 +101,10 @@ python -m pytest -q
 
 A prior GitHub Actions check passed 7 unit tests and Python source compilation (20 December 2026): [workflow run 50679583485](https://github.com/Ajithf/twitter-sentiment-analysis/actions/runs/50679583485). The expanded suite (14 tests passed locally on 21 December 2026) additionally checks duplicate/conflicting-text handling, invalid source labels, verified downloads, source-evidence consistency, protection of existing local files and cross-process loading of CLI-trained models. The reviewer entry point is also exercised in CI. [Current workflow status](https://github.com/Ajithf/twitter-sentiment-analysis/actions/workflows/quality-checks.yml). These automated checks use synthetic test data; they do not reproduce model performance on the original CSV datasets. Separate real-data runs are documented in [aggregate results](results/README.md); the CSV files are not committed. Generated models and local reports go to `models/` and are ignored; only aggregate verified reports are checked in.
 
+## Dependency security
+
+See [dependency security status](SECURITY.md). The supported TF-IDF pipeline uses a lightweight environment; the archival notebook has a broader dependency set. The separate security workflow reports published advisories alongside the functional CI checks.
+
 ## Known limitations in the original notebook
 
 - It uses machine-specific Google Drive paths; the portfolio notebook now documents a local `data/` folder.
